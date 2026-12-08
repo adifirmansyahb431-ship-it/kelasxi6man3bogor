@@ -26,19 +26,15 @@
   </script>
 
   <style>
-    /* --- GAYA GEN Z: BACKGROUND FOTO FULL LAYAR + GLASSMORPHISM --- */
     @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
 
     body { 
       font-family: 'Poppins', sans-serif; 
-      
-      /* FOTO GRUP SEBAGAI BACKGROUND LAYAR PENUH */
       background-image: linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.6)), url('2026-10-22 at 12.19.59.png');
       background-size: cover;
       background-position: center;
       background-attachment: fixed;
       background-repeat: no-repeat;
-      
       margin: 0; 
       padding: 20px; 
       min-height: 100vh;
@@ -59,6 +55,9 @@
       box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
       flex-wrap: wrap;
       gap: 10px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
     }
     .header h1 { margin: 0; font-size: 20px; font-weight: 700; color: #4a2c7a; }
     
@@ -75,13 +74,11 @@
     }
     .btn-logout:hover { transform: scale(1.05); }
 
-    /* EFEK KACA (GLASSMORPHISM) UNTUK CARD */
     .card { 
       background: rgba(255, 255, 255, 0.85); 
       backdrop-filter: blur(12px); 
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.8);
-      
       padding: 25px; 
       border-radius: 24px; 
       box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15); 
@@ -109,100 +106,43 @@
     input:focus { outline: none; border-color: #a18cd1; background: white; }
     input[readonly] { background: rgba(230, 230, 230, 0.8); color: #666; }
     
-    /* TOMBOL WARNA NEON/POP */
     .btn-save { 
-      background: #00b894; 
-      color: white; 
-      border: none; 
-      padding: 14px; 
-      border-radius: 12px; 
-      width: 100%; 
-      font-weight: 700; 
-      cursor: pointer; 
-      margin-top: 20px; 
-      font-size: 15px;
-      box-shadow: 0 4px 15px rgba(0, 184, 148, 0.4);
-      transition: 0.3s;
+      background: #00b894; color: white; border: none; padding: 14px; border-radius: 12px; 
+      width: 100%; font-weight: 700; cursor: pointer; margin-top: 20px; font-size: 15px;
+      box-shadow: 0 4px 15px rgba(0, 184, 148, 0.4); transition: 0.3s;
     }
     .btn-save:hover { transform: translateY(-2px); }
 
     .btn-password { 
-      background: #0984e3; 
-      color: white; 
-      border: none; 
-      padding: 14px; 
-      border-radius: 12px; 
-      width: 100%; 
-      font-weight: 700; 
-      cursor: pointer; 
-      margin-top: 10px; 
-      font-size: 15px; 
-      box-shadow: 0 4px 15px rgba(9, 132, 227, 0.4);
-      transition: 0.3s;
+      background: #0984e3; color: white; border: none; padding: 14px; border-radius: 12px; 
+      width: 100%; font-weight: 700; cursor: pointer; margin-top: 10px; font-size: 15px; 
+      box-shadow: 0 4px 15px rgba(9, 132, 227, 0.4); transition: 0.3s;
     }
     .btn-password:hover { transform: translateY(-2px); }
 
     .btn-absen { 
-      background: #fdcb6e; 
-      color: #333; 
-      border: none; 
-      padding: 14px; 
-      border-radius: 12px; 
-      width: 100%; 
-      font-weight: 700; 
-      cursor: pointer; 
-      margin-top: 10px; 
-      font-size: 15px; 
-      box-shadow: 0 4px 15px rgba(253, 203, 110, 0.5);
-      transition: 0.3s;
+      background: #fdcb6e; color: #333; border: none; padding: 14px; border-radius: 12px; 
+      width: 100%; font-weight: 700; cursor: pointer; margin-top: 10px; font-size: 15px; 
+      box-shadow: 0 4px 15px rgba(253, 203, 110, 0.5); transition: 0.3s;
     }
     .btn-absen:hover { transform: translateY(-2px); }
     
-    /* --- CSS UNTUK FOTO POTRET & FORM BERDAMPINGAN --- */
-    .profil-container {
-      display: flex;
-      gap: 25px;
-      align-items: flex-start;
-      margin-top: 15px;
-    }
+    .profil-container { display: flex; gap: 25px; align-items: flex-start; margin-top: 15px; }
+    .profil-kiri { flex: 0 0 160px; display: flex; flex-direction: column; align-items: center; }
+    .profil-kanan { flex: 1; }
 
-    .profil-kiri {
-      flex: 0 0 160px; 
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .profil-kanan {
-      flex: 1; 
-    }
-
-    /* FOTO PROFIL BENTUK POTRET (PERSEGI PANJANG KE BAWAH) */
     .foto-profil { 
-      width: 160px; 
-      height: 220px; 
-      object-fit: cover; 
-      border-radius: 16px; 
-      border: 4px solid white; 
-      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-      background: #eee;
+      width: 160px; height: 220px; object-fit: cover; border-radius: 16px; 
+      border: 4px solid white; box-shadow: 0 4px 15px rgba(0,0,0,0.2); background: #eee;
     }
 
-    /* RESPONSIF UNTUK HP: FOTO PINDAH KE ATAS */
     @media (max-width: 600px) {
-      .profil-container {
-        flex-direction: column;
-        align-items: center;
-      }
-      .profil-kiri {
-        flex: 0 0 auto;
-        margin-bottom: 15px;
-      }
+      .profil-container { flex-direction: column; align-items: center; }
+      .profil-kiri { flex: 0 0 auto; margin-bottom: 15px; }
       .header { flex-direction: column; text-align: center; }
     }
 
     #statusLokasi { text-align: center; font-size: 13px; font-weight: 700; margin-top: 10px; }
-    
     hr { margin-top: 30px; margin-bottom: 15px; border: 1px solid rgba(0,0,0,0.1); }
 
     table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; background: rgba(255,255,255,0.9); border-radius: 10px; overflow: hidden; }
@@ -210,61 +150,35 @@
     th { background: rgba(255,255,255,1); color: #4a2c7a; }
     .hadir { color: #00b894; font-weight: 700; }
     
-    /* CSS KOP SURAT DI SUDUT KIRI ATAS */
     .kop-surat {
-      background: rgba(255, 255, 255, 0.7);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.8);
-      border-radius: 14px;
-      padding: 10px 15px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      max-width: 350px; 
-      margin: 0 0 15px 0; 
+      background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.8); border-radius: 14px;
+      padding: 10px 15px; display: flex; align-items: center; gap: 12px;
+      max-width: 350px; margin: 0 auto 15px auto; 
       box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
     }
     .kop-surat img { width: 50px; height: 50px; object-fit: contain; border-radius: 8px; }
     .kop-teks h2 { margin: 0; font-size: 16px; color: #0a3622; font-weight: 800; text-align: left; }
     .kop-teks p { margin: 0; font-size: 10px; color: #555; font-weight: 600; text-align: left; }
 
-    /* CSS RUNNING TEXT */
     .ticker-wrapper {
-      overflow: hidden;
-      background: rgba(255, 255, 255, 0.4);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.8);
-      border-radius: 12px;
-      padding: 10px 0;
-      margin-bottom: 20px;
+      overflow: hidden; background: rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 12px; padding: 10px 0; margin-bottom: 20px;
       box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-      max-width: 700px; 
-      margin-left: auto;
-      margin-right: auto;
+      max-width: 700px; margin-left: auto; margin-right: auto;
     }
-
     .ticker-text {
-      display: inline-block;
-      white-space: nowrap;
-      padding-left: 100%; 
-      animation: jalanTerus 25s linear infinite; 
-      color: #4a2c7a; 
-      font-weight: 700;
-      font-size: 14px;
-      letter-spacing: 1px;
+      display: inline-block; white-space: nowrap; padding-left: 100%; 
+      animation: jalanTerus 25s linear infinite; color: #4a2c7a; 
+      font-weight: 700; font-size: 14px; letter-spacing: 1px;
       text-shadow: 0 1px 2px rgba(255,255,255,0.8);
     }
-
-    @keyframes jalanTerus {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-100%); }
-    }
+    @keyframes jalanTerus { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
   </style>
 </head>
 <body>
 
-  <!-- KOP SURAT DI SUDUT KIRI ATAS -->
   <div class="kop-surat">
     <img src="fotogroupxi-6.png" alt="Logo XI-6">
     <div class="kop-teks">
@@ -273,7 +187,6 @@
     </div>
   </div>
 
-  <!-- RUNNING TEXT SISWA -->
   <div class="ticker-wrapper">
     <div class="ticker-text">
       SELAMAT DATANG DI PORTAL SISWA SIPADAK XI-6 ★ MAN 3 BOGOR ★ JAGA KEBERSIHAN DAN KEDISIPLINAN ★ SELAMAT BELAJAR ★ 
@@ -282,16 +195,15 @@
 
   <div class="header">
     <h1>Profil Siswa</h1>
-    <!-- TOMBOL MENU UJIAN & KELUAR -->
     <div style="display: flex; gap: 10px; flex-wrap: wrap;">
       <a href="javascript:void(0)" onclick="bukaKartuSaya()" style="background: #0984e3; color: white; text-decoration: none; padding: 8px 15px; border-radius: 20px; font-weight: 700; font-size: 14px; box-shadow: 0 4px 15px rgba(9, 132, 227, 0.4); transition: 0.3s;">🪪 Kartu Kelas</a>
       
-      <!-- MENU UJIAN & LKPD XI-6 -->
       <a href="pre-test-xi6.html" style="background: #0a3622; color: white; text-decoration: none; padding: 8px 15px; border-radius: 20px; font-weight: 700; font-size: 14px; box-shadow: 0 4px 15px rgba(10, 54, 34, 0.4); transition: 0.3s;">📝 Pre-Test</a>
       <a href="post-test-xi6.html" style="background: #d4af37; color: white; text-decoration: none; padding: 8px 15px; border-radius: 20px; font-weight: 700; font-size: 14px; box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4); transition: 0.3s;">🎯 Post-Test</a>
-      <a href="rekap-nilai-baru.html"" style="background: #00b894; color: white; text-decoration: none; padding: 8px 15px; border-radius: 20px; font-weight: 700; font-size: 14px; box-shadow: 0 4px 15px rgba(0, 184, 148, 0.4); transition: 0.3s;">📊 Lihat Nilai</a>
       
-      <!-- TOMBOL LKPD BARU -->
+      <!-- PERBAIKAN TYPO DI SINI -->
+      <a href="rekap-nilai-baru.html" style="background: #00b894; color: white; text-decoration: none; padding: 8px 15px; border-radius: 20px; font-weight: 700; font-size: 14px; box-shadow: 0 4px 15px rgba(0, 184, 148, 0.4); transition: 0.3s;">📊 Lihat Nilai</a>
+      
       <a href="lkpd-ketenagakerjaan-xi6.html" style="background: #8e44ad; color: white; text-decoration: none; padding: 8px 15px; border-radius: 20px; font-weight: 700; font-size: 14px; box-shadow: 0 4px 15px rgba(142, 68, 173, 0.4); transition: 0.3s;">📁 Kerjakan LKPD</a>
       <a href="riwayat-lkpd-xi6.html" style="background: #7f8c8d; color: white; text-decoration: none; padding: 8px 15px; border-radius: 20px; font-weight: 700; font-size: 14px; box-shadow: 0 4px 15px rgba(127, 140, 141, 0.4); transition: 0.3s;">📜 Riwayat LKPD</a>
       
@@ -302,17 +214,13 @@
   <div class="card">
     <h2>Data Diri Saya</h2>
     
-    <!-- WADAH FOTO DAN FORM BERDAMPINGAN -->
     <div class="profil-container">
-      
-      <!-- BAGIAN KIRI: FOTO POTRET & UPLOAD -->
       <div class="profil-kiri">
         <img id="fotoTampil" src="https://ui-avatars.com/api/?name=Siswa&background=a18cd1&color=fff" class="foto-profil" alt="Foto Profil">
         <label style="text-align: center; margin-top: 10px; font-size: 12px;">Upload Foto Baru</label>
         <input type="file" id="inFoto" accept="image/*" style="font-size: 11px; padding: 5px; width: 100%;">
       </div>
 
-      <!-- BAGIAN KANAN: FORM DATA -->
       <div class="profil-kanan">
         <form id="formProfil" onsubmit="simpanProfil(event)">
           <label>Nama Lengkap</label>
@@ -327,7 +235,6 @@
           <label>Alamat (Bisa Diedit)</label>
           <input type="text" id="inAlamat" placeholder="Alamat lengkap">
 
-          <!-- TAMBAHAN KOLOM ORANG TUA -->
           <label>Nama Orang Tua / Wali</label>
           <input type="text" id="inNamaOrtu" placeholder="Masukkan nama orang tua">
 
@@ -337,7 +244,6 @@
           <button type="submit" class="btn-save">💾 SIMPAN PERUBAHAN</button>
         </form>
       </div>
-
     </div>
 
     <hr>
@@ -383,7 +289,6 @@
       document.getElementById("inHp").value = dataLogin.noHp || "";
       document.getElementById("inAlamat").value = dataLogin.alamat || "";
       
-      // Tampilkan data Orang Tua jika sudah ada di localStorage
       document.getElementById("inNamaOrtu").value = dataLogin.namaOrtu || "";
       document.getElementById("inHpOrtu").value = dataLogin.noHpOrtu || "";
       
@@ -394,7 +299,6 @@
       muatRiwayatAbsensi();
     }
 
-    // FUNGSI BUKA KARTU (MENGIRIM ID SISWA)
     function bukaKartuSaya() {
       if (dataLogin && dataLogin.idDoc) {
         window.location.href = "kartu-siswa.html?id=" + dataLogin.idDoc;
@@ -429,7 +333,6 @@
         const { doc, updateDoc } = window.fbFunc;
         const db = window.db;
 
-        // Simpan ke Firebase (termasuk data orang tua)
         await updateDoc(doc(db, "Siswa", dataLogin.idDoc), {
           noHp: noHp,
           alamat: alamat,
@@ -440,7 +343,6 @@
         
         alert("✅ Profil berhasil diperbarui!");
         
-        // Simpan ke localStorage
         dataLogin.noHp = noHp;
         dataLogin.alamat = alamat;
         dataLogin.namaOrtu = namaOrtu;
@@ -498,6 +400,7 @@
         const { collection, getDocs, query, where } = window.fbFunc;
         const db = window.db;
 
+        // Ambil berdasarkan nama atau NIS (lebih aman pakai NIS jika ada)
         const q = query(collection(db, "Absensi"), where("nama", "==", dataLogin.nama));
         const querySnapshot = await getDocs(q);
 
@@ -537,7 +440,7 @@
     }
 
     // ==========================================
-    // ABSENSI LOKASI + VALIDASI JAM
+    // ABSENSI LOKASI + VALIDASI JAM (DIPERBAIKI)
     // ==========================================
     const KOORDINAT_SEKOLAH = { lat: -6.4582213, lng: 107.0547609 }; 
     const RADIUS_MAKSIMAL_METER = 200; 
@@ -547,7 +450,6 @@
       status.textContent = "⏳ Mendeteksi lokasi Anda...";
       status.style.color = "#333";
 
-      // VALIDASI JAM
       const sekarang = new Date();
       const jam = sekarang.getHours();
       const menit = sekarang.getMinutes();
@@ -556,7 +458,8 @@
       const batasMasuk = 6.5;  // Jam 06:30
       const batasPulang = 15.5; // Jam 15:30
 
-      if (waktuSekarang > batasMasuk && waktuSekarang < batasPulang) {
+      // Validasi: Absen hanya boleh antara jam 06:00-06:30 ATAU >= 15:30
+      if ((waktuSekarang > batasMasuk && waktuSekarang < batasPulang) || waktuSekarang < 6) {
         status.innerHTML = `❌ <b>Gagal!</b> Absensi hanya dibuka pada:<br>🕒 Jam 06:00 - 06:30 WIB (Masuk)<br>🕒 Jam 15:30 WIB ke atas (Pulang)<br><br>Waktu sekarang: ${jam}:${menit < 10 ? '0'+menit : menit} WIB`;
         status.style.color = "red";
         return;
@@ -594,7 +497,8 @@
                 return; 
               }
 
-              let tipeAbsen = waktuSekarang <= batasMasuk ? "Masuk" : "Pulang";
+              // PERBAIKAN LOGIKA TIPE ABSEN
+              let tipeAbsen = (waktuSekarang <= batasMasuk) ? "Masuk" : "Pulang";
               const jamSekarangStr = new Date().toLocaleTimeString('id-ID');
               
               await addDoc(collection(db, "Absensi"), {
