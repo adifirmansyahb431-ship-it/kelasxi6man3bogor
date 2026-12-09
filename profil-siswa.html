@@ -252,7 +252,7 @@
     <button type="button" onclick="gantiPassword()" class="btn-password">🔑 SIMPAN PASSWORD BARU</button>
 
     <!-- ========================================== -->
-    <!-- FITUR BARU: INPUT NILAI SISWA (I & II)       -->
+    <!-- FITUR INPUT NILAI SISWA (I & II)             -->
     <!-- ========================================== -->
     <hr>
     <h3>Input Nilai Rapor (Semester I & II)</h3>
@@ -425,8 +425,8 @@
         const { collection, addDoc } = window.fbFunc;
         const db = window.db;
 
-        // Simpan ke collection "NilaiSiswa"
-        await addDoc(collection(db, "NilaiSiswa"), {
+        // PERBAIKAN: Menggunakan collection "NilaiRaporKelasX" agar sinkron dengan nilai.html
+        await addDoc(collection(db, "NilaiRaporKelasX"), {
           nama: dataLogin.nama, // Mengambil nama dari sesi login
           nis: dataLogin.nis,
           semester: semester,
@@ -498,7 +498,7 @@
     }
 
     // ==========================================
-    // ABSENSI LOKASI + VALIDASI JAM (DIPERBAIKI)
+    // ABSENSI LOKASI + VALIDASI JAM
     // ==========================================
     const KOORDINAT_SEKOLAH = { lat: -6.4582213, lng: 107.0547609 }; 
     const RADIUS_MAKSIMAL_METER = 200; 
