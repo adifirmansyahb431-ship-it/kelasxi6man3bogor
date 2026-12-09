@@ -264,7 +264,32 @@
       </select>
 
       <label>Mata Pelajaran</label>
-      <input type="text" id="inMapel" placeholder="Contoh: Matematika" required>
+      <!-- DROPDOWN MAPEL SESUAI RDM -->
+      <select id="inMapel" required>
+        <option value="">-- Pilih Mata Pelajaran --</option>
+        <optgroup label="Pendidikan Agama Islam">
+          <option value="Al-Qur'an Hadis">Al-Qur'an Hadis</option>
+          <option value="Aqidah Akhlak">Aqidah Akhlak</option>
+          <option value="Fikih">Fikih</option>
+          <option value="Sejarah Kebudayaan Islam (SKI)">Sejarah Kebudayaan Islam (SKI)</option>
+        </optgroup>
+        <option value="Bahasa Arab">Bahasa Arab</option>
+        <option value="Pendidikan Pancasila">Pendidikan Pancasila</option>
+        <option value="Bahasa Indonesia">Bahasa Indonesia</option>
+        <option value="Matematika">Matematika</option>
+        <option value="Ilmu Pengetahuan Alam (IPA)">Ilmu Pengetahuan Alam (IPA)</option>
+        <option value="Ilmu Pengetahuan Sosial (IPS)">Ilmu Pengetahuan Sosial (IPS)</option>
+        <option value="Bahasa Inggris">Bahasa Inggris</option>
+        <option value="PJOK">PJOK</option>
+        <option value="Sejarah">Sejarah</option>
+        <option value="Seni dan Budaya">Seni dan Budaya</option>
+        <option value="Geografi">Geografi</option>
+        <option value="Ekonomi">Ekonomi</option>
+        <option value="Sosiologi">Sosiologi</option>
+        <option value="Biologi">Biologi</option>
+        <option value="Keterampilan (VKET)">Keterampilan (VKET)</option>
+        <option value="Bahasa Sunda">Bahasa Sunda</option>
+      </select>
 
       <label>Nilai Angka (0 - 100)</label>
       <input type="number" id="inNilai" placeholder="Contoh: 85" min="0" max="100" required>
@@ -302,7 +327,7 @@
 
     if (!dataLogin) {
       alert("Sesi tidak valid. Silakan login ulang.");
-      window.location.href = "login.html";
+      window.location.href = "index.html";
     } else {
       document.getElementById("inNama").value = dataLogin.nama || "";
       document.getElementById("inNis").value = dataLogin.nis || "";
@@ -409,7 +434,7 @@
     }
 
     // ==========================================
-    // FUNGSI SIMPAN NILAI SISWA KE FIREBASE
+    // FUNGSI SIMPAN NILAI SISWA (ANTI DATA GANDA)
     // ==========================================
     async function simpanNilaiSiswa(e) {
       e.preventDefault();
@@ -422,20 +447,40 @@
       const nilai = parseInt(document.getElementById('inNilai').value);
 
       try {
-        const { collection, addDoc } = window.fbFunc;
+        const { collection, addDoc, getDocs, query, where, doc, updateDoc } = window.fbFunc;
         const db = window.db;
 
-        // PERBAIKAN: Menggunakan collection "NilaiRaporKelasX" agar sinkron dengan nilai.html
-        await addDoc(collection(db, "NilaiRaporKelasX"), {
-          nama: dataLogin.nama, // Mengambil nama dari sesi login
-          nis: dataLogin.nis,
-          semester: semester,
-          mapel: mapel,
-          nilai: nilai,
-          tanggalInput: new Date().toISOString()
-        });
+        // 1. Cek apakah siswa sudah pernah input mapel & semester ini
+        const q = query(
+          collection(db, "NilaiRaporKelasX"), 
+          where("nama", "==", dataLogin.nama),
+          where("semester", "==", semester),
+          where("mapel", "==", mapel)
+        );
+        
+        const querySnapshot = await getDocs(q);
 
-        alert("✅ Nilai berhasil disimpan! Guru akan melihatnya di Dashboard.");
+        if (!querySnapshot.empty) {
+          // 2A. JIKA SUDAH ADA: Timpa (Update) nilai lama
+          const docId = querySnapshot.docs[0].id;
+          await updateDoc(doc(db, "NilaiRaporKelasX", docId), {
+            nilai: nilai,
+            tanggalInput: new Date().toISOString()
+          });
+          alert(`✅ Nilai ${mapel} berhasil DIPERBARUI!`);
+        } else {
+          // 2B. JIKA BELUM ADA: Simpan data baru
+          await addDoc(collection(db, "NilaiRaporKelasX"), {
+            nama: dataLogin.nama,
+            nis: dataLogin.nis,
+            semester: semester,
+            mapel: mapel,
+            nilai: nilai,
+            tanggalInput: new Date().toISOString()
+          });
+          alert(`✅ Nilai ${mapel} berhasil DISIMPAN!`);
+        }
+
         document.getElementById('formNilaiSiswa').reset();
 
       } catch (error) {
