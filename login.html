@@ -1,14 +1,13 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Login - SIPADAK XI-6</title>
   
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
-    import { getFirestore, doc, getDoc, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
-    import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
+    import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBZIzD2337cdCxhV2EdcDMK3iwnaR0GiS4",
@@ -21,145 +20,99 @@
 
     const app = initializeApp(firebaseConfig);
     window.db = getFirestore(app);
-    window.auth = getAuth(app);
-    window.fbFunc = { doc, getDoc, collection, getDocs, signInWithEmailAndPassword };
+    window.fbFunc = { collection, getDocs };
   </script>
 
   <style>
-    :root { --hijau: #0a3622; --gold: #d4af37; }
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: Segoe UI, sans-serif; background: linear-gradient(135deg, #0a3622 0%, #1a5c3a 100%); min-height: 100vh; display: flex; align-items: center; justify-content: center; }
-    .login-box { background: white; width: min(400px, 90%); padding: 30px 24px; border-radius: 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.25); }
-    .login-box img { width: 80px; height: 80px; border-radius: 50%; border: 3px solid var(--gold); display: block; margin: 0 auto 10px; }
-    
-    /* PENYESUAIAN JARAK TEKS HEADER */
-    .login-box h2 { text-align: center; color: var(--hijau); margin: 0 0 5px; }
-    .login-box .sub-judul { text-align: center; font-size: 13px; font-weight: 700; color: #4a2c7a; margin: 0 0 3px; letter-spacing: 0.5px; }
-    .login-box .sub-sekolah { text-align: center; font-size: 12px; color: #666; margin: 0 0 20px; }
-    
-    .login-tabs { display: flex; margin-bottom: 20px; border-bottom: 2px solid #eee; }
-    .login-tab { flex: 1; text-align: center; padding: 10px; font-weight: bold; cursor: pointer; color: #888; }
-    .login-tab.active { color: var(--hijau); border-bottom: 3px solid var(--hijau); margin-bottom: -2px; }
-    input { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 10px; margin-bottom: 15px; box-sizing: border-box; }
-    .btn-login { width: 100%; padding: 12px; background: var(--hijau); color: white; border: none; border-radius: 10px; font-weight: bold; cursor: pointer; }
-    .hidden { display: none !important; }
-    #loginMessage { color: #e74c3c; text-align: center; font-size: 13px; font-weight: bold; margin-top: 10px; height: 18px; }
-    .link-daftar { text-align: center; margin-top: 15px; font-size: 13px; }
-    .link-daftar a { color: var(--hijau); font-weight: bold; text-decoration: none; }
+    body { font-family: sans-serif; background:#0f172a; color:#f8fafc; display:flex; justify-content:center; align-items:center; height:100vh; margin:0; }
+    .box { background:#1e293b; padding:30px; border-radius:12px; width:320px; border:1px solid #334155; }
+    h2 { text-align:center; color:#06b6d4; margin-top: 0;}
+    input, select { width:100%; padding:12px; margin:8px 0; background:#0f172a; border:1px solid #334155; color:#fff; border-radius:6px; box-sizing:border-box; }
+    button { width:100%; padding:12px; background:linear-gradient(90deg,#0ea5e9,#06b6d4); border:none; color:#fff; font-weight:700; border-radius:6px; cursor:pointer; margin-top:10px; transition: 0.3s; }
+    button:hover { opacity: 0.9; }
+    .error { color: #ef4444; text-align: center; font-size: 13px; font-weight: bold; height: 20px; margin-top: 10px; }
   </style>
 </head>
 <body>
-
-  <div class="login-box">
-    <img src="fotogroupxi-6.png" alt="logo" />
+  <div class="box">
+    <h2>💠 SIPADAK XI-6</h2>
     
-    <!-- HEADER -->
-    <h2>SIPADAK XI-6</h2>
-    <p class="sub-judul">Sistem Informasi Pangkalan Data Kelas XI-6</p>
-    <p class="sub-sekolah">MAN 3 BOGOR</p>
+    <label>Pilih Role</label>
+    <select id="inRole" onchange="gantiForm()">
+      <option value="siswa">Siswa</option>
+      <option value="admin">Guru / Admin</option>
+    </select>
 
-    <div class="login-tabs">
-      <div class="login-tab active" id="tabGuru" onclick="gantiTab('guru')">Guru / Admin</div>
-      <div class="login-tab" id="tabSiswa" onclick="gantiTab('siswa')">Siswa</div>
+    <div id="formSiswa">
+      <label>NISN / NIS</label>
+      <input id="inNis" type="text" placeholder="Masukkan NISN Siswa">
+      <label>Password</label>
+      <input id="inPassSiswa" type="password" placeholder="Password (default: 123456)">
     </div>
 
-    <div id="formGuru">
+    <div id="formAdmin" style="display: none;">
       <label>Username</label>
-      <input id="loginUser" type="text" placeholder="admin / sekretaris / bendahara" />
+      <input id="inUser" type="text" placeholder="admin / bendahara / sekretaris">
       <label>Password</label>
-      <input id="loginPass" type="password" placeholder="Masukkan password" />
+      <input id="inPassAdmin" type="password" placeholder="Password Admin">
     </div>
 
-    <div id="formSiswa" class="hidden">
-      <label>NIS (Nomor Induk Siswa)</label>
-      <input id="loginEmail" type="text" placeholder="Masukkan NIS Anda" />
-      <label>Password</label>
-      <input id="loginPassSiswa" type="password" placeholder="Password" />
-    </div>
-    
-    <button class="btn-login" onclick="prosesLogin()">🔐 MASUK</button>
-    <div id="loginMessage"></div>
-
-    <div class="link-daftar">
-      Belum punya akun siswa? <a href="daftar-siswa.html">Daftar di sini</a>
-    </div>
-
+    <button onclick="login()">MASUK</button>
+    <div id="pesanError" class="error"></div>
   </div>
 
   <script>
-    let modeLogin = "guru"; 
-
-    // PENGAMAN: Jika halaman login terbuka di dalam iframe dashboard, alihkan ke halaman utama
-    if (window.top !== window.self) {
-      window.top.location.href = "index.html";
-    }
-
-    function gantiTab(mode) {
-      modeLogin = mode;
-      document.getElementById("tabGuru").classList.toggle("active", mode === "guru");
-      document.getElementById("tabSiswa").classList.toggle("active", mode === "siswa");
-      document.getElementById("formGuru").classList.toggle("hidden", mode !== "guru");
-      document.getElementById("formSiswa").classList.toggle("hidden", mode !== "siswa");
-      document.getElementById("loginMessage").textContent = "";
-    }
-
-    // ==========================================
-    // DAFTAR AKUN GURU / STAF (TERMASUK BENDAHARA)
-    // ==========================================
+    // Password untuk Admin/Guru (Sesuai file login kamu sebelumnya)
     const AKUN_GURU = {
-      "admin": { pass: "tatib2026", role: "admin", nama: "Dashboard Induk" },
-      "sekretaris": { pass: "sekretaris123", role: "sekretaris", nama: "Sekretaris Siswa" },
-      "bendahara": { pass: "bendahara123", role: "bendahara", nama: "Bendahara Kelas" }
+      "admin": { pass: "tatib2026", role: "admin", nama: "Administrator" },
+      "sekretaris": { pass: "sekretaris123", role: "sekretaris", nama: "Sekretaris" },
+      "bendahara": { pass: "bendahara123", role: "bendahara", nama: "Bendahara" }
     };
 
-    async function prosesLogin() {
-      const pesan = document.getElementById("loginMessage");
+    function gantiForm() {
+      const role = document.getElementById('inRole').value;
+      document.getElementById('formSiswa').style.display = (role === 'siswa') ? 'block' : 'none';
+      document.getElementById('formAdmin').style.display = (role === 'siswa') ? 'none' : 'block';
+      document.getElementById('pesanError').innerText = "";
+    }
 
-      if (modeLogin === "guru") {
-        const user = document.getElementById("loginUser").value.trim();
-        const pass = document.getElementById("loginPass").value.trim();
+    async function login() {
+      const role = document.getElementById('inRole').value;
+      const pesan = document.getElementById('pesanError');
+      pesan.innerText = "";
 
-        if (AKUN_GURU[user] && AKUN_GURU[user].pass === pass) {
-          localStorage.setItem("siTatibLogin", "true");
-          localStorage.setItem("siTatibRole", AKUN_GURU[user].role);
-          localStorage.setItem("siTatibNama", AKUN_GURU[user].nama);
-          window.location.href = "dashboard-induk.html"; 
-        } else {
-          pesan.textContent = "❌ Username atau password salah!";
-        }
-      } 
-      
-      // ==========================================
-      // LOGIN SISWA (SISTEM CEK MANUAL KE FIRESTORE)
-      // ==========================================
-      else if (modeLogin === "siswa") {
-        const inputNis = document.getElementById("loginEmail").value.trim();
-        const pass = document.getElementById("loginPassSiswa").value.trim();
-        
-        pesan.textContent = "⏳ Memeriksa data siswa...";
-        
+      if (role === 'siswa') {
+        const nisInput = document.getElementById('inNis').value.trim();
+        const passInput = document.getElementById('inPassSiswa').value.trim();
+
+        if (!nisInput) return pesan.innerText = "NISN wajib diisi!";
+
+        pesan.style.color = "#38bdf8";
+        pesan.innerText = "⏳ Memeriksa data...";
+
         try {
           const { collection, getDocs } = window.fbFunc;
           const db = window.db;
-
+          
+          // Mengambil semua data siswa untuk dicocokkan
           const querySnapshot = await getDocs(collection(db, "Siswa"));
-          let loginBerhasil = false;
+          let berhasil = false;
           let dataSiswa = null;
 
           querySnapshot.forEach((doc) => {
             const data = doc.data();
-            
-            if(data.nis === inputNis) {
-               // CEK PASSWORD: Terima password dari database (jika sudah diganti), atau default "123456"
-               if(pass === data.password || (!data.password && pass === "123456")) { 
-                 loginBerhasil = true;
-                 dataSiswa = data;
-                 dataSiswa.idDoc = doc.id; 
-               }
+            if (data.nis === nisInput) {
+              // Cek password. Jika di DB belum ada password, pakai default '123456'
+              if (passInput === data.password || (!data.password && passInput === "123456")) {
+                berhasil = true;
+                dataSiswa = data;
+                dataSiswa.idDoc = doc.id;
+              }
             }
           });
 
-          if (loginBerhasil && dataSiswa) {
+          if (berhasil && dataSiswa) {
+            // Simpan sesi ke localStorage
             localStorage.setItem("siTatibLogin", "true");
             localStorage.setItem("siTatibRole", "siswa");
             localStorage.setItem("siTatibNama", dataSiswa.nama);
@@ -172,13 +125,30 @@
                 foto: dataSiswa.foto
             }));
             
+            // Arahkan ke profil siswa
             window.location.href = "profil-siswa.html"; 
           } else {
-             pesan.textContent = "❌ NIS tidak ditemukan atau Password salah!";
+            pesan.style.color = "#ef4444";
+            pesan.innerText = "❌ NISN tidak ditemukan atau password salah!";
           }
         } catch (error) {
           console.error(error);
-          pesan.textContent = "❌ Gagal terhubung ke database.";
+          pesan.style.color = "#ef4444";
+          pesan.innerText = "❌ Gagal terhubung ke database.";
+        }
+
+      } else {
+        // LOGIN ADMIN / GURU
+        const user = document.getElementById('inUser').value.trim();
+        const pass = document.getElementById('inPassAdmin').value.trim();
+
+        if (AKUN_GURU[user] && AKUN_GURU[user].pass === pass) {
+          localStorage.setItem("siTatibLogin", "true");
+          localStorage.setItem("siTatibRole", AKUN_GURU[user].role);
+          localStorage.setItem("siTatibNama", AKUN_GURU[user].nama);
+          window.location.href = "dashboard-induk.html"; 
+        } else {
+          pesan.innerText = "❌ Username atau password admin salah!";
         }
       }
     }
