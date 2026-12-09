@@ -26,25 +26,18 @@
   <style>
     :root { --hijau: #0a3622; --gold: #d4af37; --bg: #f3f5f4; --text: #333; }
     body { font-family: 'Segoe UI', sans-serif; background: var(--bg); padding: 20px; margin: 0; color: var(--text); }
-    
     .header-top { background: var(--hijau); color: white; padding: 15px 20px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 4px solid var(--gold); }
     .header-top h2 { margin: 0; font-size: 20px; color: var(--gold); }
-    
     .btn-kembali { display: inline-block; background: var(--hijau); color: white; text-decoration: none; padding: 10px 20px; border-radius: 6px; font-weight: bold; margin-bottom: 20px; font-size: 14px; }
-    
     .card { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 20px; }
-    h3 { margin-top: 0; color: var(--hijau); border-bottom: 2px solid #eee; padding-bottom: 15px; }
-
     .tabs { display: flex; gap: 8px; margin-bottom: 20px; }
     .tab-btn { background: #f1f1f1; border: 1px solid #ddd; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; color: #555; }
     .tab-btn.active { background: var(--hijau); color: white; border-color: var(--hijau); }
-
     .table-responsive { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 14px; }
     th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
     th { background: var(--hijau); color: white; white-space: nowrap; }
     tr:nth-child(even) { background-color: #f9f9f9; }
-    
     .nilai { font-weight: bold; color: var(--hijau); font-size: 16px; text-align: center;}
     .btn-hapus { background: #e74c3c; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 12px; }
     .empty { text-align: center; color: #888; font-style: italic; padding: 30px; }
@@ -53,7 +46,7 @@
 <body>
 
   <div class="header-top">
-    <h2>⭐ Database Nilai Siswa (Diinput oleh Siswa)</h2>
+    <h2>⭐ Database Nilai Siswa</h2>
     <span id="namaAdmin">ADMIN</span>
   </div>
 
@@ -61,8 +54,8 @@
 
   <div class="card">
     <div class="tabs">
-      <button class="tab-btn active" id="tabSem1" onclick="gantiTab('Semester I')">Semester I (Ganjil)</button>
-      <button class="tab-btn" id="tab2" onclick="gantiTab('Semester II')">Semester II (Genap)</button>
+      <button class="tab-btn active" id="tabSem1" onclick="gantiTab('Semester I')">Semester I</button>
+      <button class="tab-btn" id="tab2" onclick="gantiTab('Semester II')">Semester II</button>
     </div>
 
     <div class="table-responsive">
@@ -92,14 +85,15 @@
     const namaAdmin = localStorage.getItem("siTatibNama");
     if (namaAdmin) document.getElementById("namaAdmin").innerText = namaAdmin.toUpperCase();
 
-    // 1. Ambil Data dari Firebase
     async function muatDataNilai() {
+      const tbody = document.getElementById('tabelNilai');
+      tbody.innerHTML = '<tr><td colspan="7" class="empty">Memuat data nilai...</td></tr>';
+      
       try {
-        // PASTIKAN MENGGUNAKAN "NilaiSiswa"
         const { collection, getDocs } = window.fbFunc;
         const db = window.db;
         
-        const querySnapshot = await getDocs(collection(db, "NilaiSiswa"));
+        const querySnapshot = await getDocs(collection(db, "NilaiRaporKelasX"));
         
         semuaDataNilai = [];
         querySnapshot.forEach((doc) => {
@@ -110,26 +104,22 @@
 
         renderTabel();
       } catch (error) {
-        console.error(error);
-        document.getElementById('tabelNilai').innerHTML = `<tr><td colspan="7" class="empty" style="color:red;">Gagal memuat data: ${error.message}</td></tr>`;
+        console.error("Error Firebase:", error);
+        tbody.innerHTML = `<tr><td colspan="7" class="empty" style="color:red;">Gagal memuat data: ${error.message}</td></tr>`;
       }
     }
 
-    // 2. Render Tabel Berdasarkan Tab Semester
     function renderTabel() {
       const tbody = document.getElementById('tabelNilai');
       
-     // Filter yang lebih pintar (tidak peduli huruf besar/kecil)
-const dataFilter = semuaDataNilai.filter(d => 
-  String(d.semester).toLowerCase() === String(semesterAktif).toLowerCase()
-);
+      // FILTER DIMATIKAN: Menampilkan semua data yang ada di Firebase
+      const dataFilter = semuaDataNilai; 
 
       if (dataFilter.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" class="empty">Belum ada siswa yang menginput nilai untuk ${semesterAktif}.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" class="empty">Belum ada siswa yang menginput nilai.</td></tr>`;
         return;
       }
 
-      // Urutkan berdasarkan nama
       dataFilter.sort((a, b) => a.nama.localeCompare(b.nama));
 
       let html = "";
@@ -152,28 +142,26 @@ const dataFilter = semuaDataNilai.filter(d =>
       tbody.innerHTML = html;
     }
 
-    // 3. Ganti Tab
+    // Fungsi tab tidak melakukan filter apa-apa untuk saat ini (hanya visual)
     function gantiTab(semester) {
       semesterAktif = semester;
       document.getElementById('tabSem1').classList.toggle('active', semester === 'Semester I');
       document.getElementById('tab2').classList.toggle('active', semester === 'Semester II');
-      renderTabel();
+      // renderTabel(); // Tidak perlu render ulang karena semua data sudah tampil
     }
 
-    // 4. Hapus Nilai
     window.hapusNilai = async function(idDoc) {
       if (!confirm("Yakin ingin menghapus nilai ini?")) return;
       try {
         const { doc, deleteDoc } = window.fbFunc;
         const db = window.db;
-        await deleteDoc(doc(db, "NilaiSiswa", idDoc));
+        await deleteDoc(doc(db, "NilaiRaporKelasX", idDoc));
         muatDataNilai();
       } catch (error) {
         alert("Gagal menghapus: " + error.message);
       }
     }
 
-    // Jalankan saat halaman dimuat
     window.addEventListener('load', muatDataNilai);
   </script>
 </body>
