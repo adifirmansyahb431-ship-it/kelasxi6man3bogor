@@ -119,8 +119,10 @@
     function renderTabel() {
       const tbody = document.getElementById('tabelNilai');
       
-      // const dataFilter = semuaDataNilai.filter(d => d.semester === semesterAktif);
-const dataFilter = semuaDataNilai; // Sementara tampilkan semua data
+     // Filter yang lebih pintar (tidak peduli huruf besar/kecil)
+const dataFilter = semuaDataNilai.filter(d => 
+  String(d.semester).toLowerCase() === String(semesterAktif).toLowerCase()
+);
 
       if (dataFilter.length === 0) {
         tbody.innerHTML = `<tr><td colspan="7" class="empty">Belum ada siswa yang menginput nilai untuk ${semesterAktif}.</td></tr>`;
