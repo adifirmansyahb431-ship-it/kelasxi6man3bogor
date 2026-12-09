@@ -119,8 +119,8 @@
     function renderTabel() {
       const tbody = document.getElementById('tabelNilai');
       
-      // Filter data sesuai semester yang dipilih
-      const dataFilter = semuaDataNilai.filter(d => d.semester === semesterAktif);
+      // const dataFilter = semuaDataNilai.filter(d => d.semester === semesterAktif);
+const dataFilter = semuaDataNilai; // Sementara tampilkan semua data
 
       if (dataFilter.length === 0) {
         tbody.innerHTML = `<tr><td colspan="7" class="empty">Belum ada siswa yang menginput nilai untuk ${semesterAktif}.</td></tr>`;
