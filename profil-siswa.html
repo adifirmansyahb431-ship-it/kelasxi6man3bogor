@@ -93,7 +93,7 @@
     
     label { font-weight: 600; font-size: 13px; display: block; margin-bottom: 5px; margin-top: 15px; color: #4a2c7a; }
     
-    input { 
+    input, select { 
       width: 100%; 
       padding: 12px 15px; 
       border: 2px solid rgba(255,255,255,0.5); 
@@ -103,7 +103,7 @@
       font-family: 'Poppins', sans-serif;
       transition: 0.3s;
     }
-    input:focus { outline: none; border-color: #a18cd1; background: white; }
+    input:focus, select:focus { outline: none; border-color: #a18cd1; background: white; }
     input[readonly] { background: rgba(230, 230, 230, 0.8); color: #666; }
     
     .btn-save { 
@@ -201,7 +201,6 @@
       <a href="pre-test-xi6.html" style="background: #0a3622; color: white; text-decoration: none; padding: 8px 15px; border-radius: 20px; font-weight: 700; font-size: 14px; box-shadow: 0 4px 15px rgba(10, 54, 34, 0.4); transition: 0.3s;">📝 Pre-Test</a>
       <a href="post-test-xi6.html" style="background: #d4af37; color: white; text-decoration: none; padding: 8px 15px; border-radius: 20px; font-weight: 700; font-size: 14px; box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4); transition: 0.3s;">🎯 Post-Test</a>
       
-      <!-- PERBAIKAN TYPO DI SINI -->
       <a href="rekap-nilai-baru.html" style="background: #00b894; color: white; text-decoration: none; padding: 8px 15px; border-radius: 20px; font-weight: 700; font-size: 14px; box-shadow: 0 4px 15px rgba(0, 184, 148, 0.4); transition: 0.3s;">📊 Lihat Nilai</a>
       
       <a href="lkpd-ketenagakerjaan-xi6.html" style="background: #8e44ad; color: white; text-decoration: none; padding: 8px 15px; border-radius: 20px; font-weight: 700; font-size: 14px; box-shadow: 0 4px 15px rgba(142, 68, 173, 0.4); transition: 0.3s;">📁 Kerjakan LKPD</a>
@@ -251,6 +250,27 @@
     <label>Password Baru (Min. 6 Karakter)</label>
     <input type="password" id="inPassBaru" placeholder="Masukkan password baru Anda">
     <button type="button" onclick="gantiPassword()" class="btn-password">🔑 SIMPAN PASSWORD BARU</button>
+
+    <!-- ========================================== -->
+    <!-- FITUR BARU: INPUT NILAI SISWA (I & II)       -->
+    <!-- ========================================== -->
+    <hr>
+    <h3>Input Nilai Rapor (Semester I & II)</h3>
+    <form id="formNilaiSiswa" onsubmit="simpanNilaiSiswa(event)">
+      <label>Pilih Semester</label>
+      <select id="inSemester" required>
+        <option value="Semester I">Semester I (Ganjil)</option>
+        <option value="Semester II">Semester II (Genap)</option>
+      </select>
+
+      <label>Mata Pelajaran</label>
+      <input type="text" id="inMapel" placeholder="Contoh: Matematika" required>
+
+      <label>Nilai Angka (0 - 100)</label>
+      <input type="number" id="inNilai" placeholder="Contoh: 85" min="0" max="100" required>
+
+      <button type="submit" class="btn-save" id="btnSimpanNilai" style="background: #8e44ad; box-shadow: 0 4px 15px rgba(142, 68, 173, 0.4);">📝 SIMPAN NILAI</button>
+    </form>
 
     <hr>
     <h3>Absensi Kehadiran</h3>
@@ -388,6 +408,45 @@
       }
     }
 
+    // ==========================================
+    // FUNGSI SIMPAN NILAI SISWA KE FIREBASE
+    // ==========================================
+    async function simpanNilaiSiswa(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btnSimpanNilai');
+      btn.textContent = "⏳ Menyimpan...";
+      btn.disabled = true;
+
+      const semester = document.getElementById('inSemester').value;
+      const mapel = document.getElementById('inMapel').value;
+      const nilai = parseInt(document.getElementById('inNilai').value);
+
+      try {
+        const { collection, addDoc } = window.fbFunc;
+        const db = window.db;
+
+        // Simpan ke collection "NilaiSiswa"
+        await addDoc(collection(db, "NilaiSiswa"), {
+          nama: dataLogin.nama, // Mengambil nama dari sesi login
+          nis: dataLogin.nis,
+          semester: semester,
+          mapel: mapel,
+          nilai: nilai,
+          tanggalInput: new Date().toISOString()
+        });
+
+        alert("✅ Nilai berhasil disimpan! Guru akan melihatnya di Dashboard.");
+        document.getElementById('formNilaiSiswa').reset();
+
+      } catch (error) {
+        console.error(error);
+        alert("❌ Gagal menyimpan nilai: " + error.message);
+      } finally {
+        btn.textContent = "📝 SIMPAN NILAI";
+        btn.disabled = false;
+      }
+    }
+
     async function muatRiwayatAbsensi() {
       const tbody = document.getElementById("tabelRiwayat");
       
@@ -400,7 +459,6 @@
         const { collection, getDocs, query, where } = window.fbFunc;
         const db = window.db;
 
-        // Ambil berdasarkan nama atau NIS (lebih aman pakai NIS jika ada)
         const q = query(collection(db, "Absensi"), where("nama", "==", dataLogin.nama));
         const querySnapshot = await getDocs(q);
 
@@ -458,7 +516,6 @@
       const batasMasuk = 6.5;  // Jam 06:30
       const batasPulang = 15.5; // Jam 15:30
 
-      // Validasi: Absen hanya boleh antara jam 06:00-06:30 ATAU >= 15:30
       if ((waktuSekarang > batasMasuk && waktuSekarang < batasPulang) || waktuSekarang < 6) {
         status.innerHTML = `❌ <b>Gagal!</b> Absensi hanya dibuka pada:<br>🕒 Jam 06:00 - 06:30 WIB (Masuk)<br>🕒 Jam 15:30 WIB ke atas (Pulang)<br><br>Waktu sekarang: ${jam}:${menit < 10 ? '0'+menit : menit} WIB`;
         status.style.color = "red";
@@ -497,7 +554,6 @@
                 return; 
               }
 
-              // PERBAIKAN LOGIKA TIPE ABSEN
               let tipeAbsen = (waktuSekarang <= batasMasuk) ? "Masuk" : "Pulang";
               const jamSekarangStr = new Date().toLocaleTimeString('id-ID');
               
