@@ -151,7 +151,7 @@
             
             if(data.nis === inputNis) {
                // CEK PASSWORD: Terima password dari database (jika sudah diganti), atau default "123456"
-               if(pass === data.password || (data.password === undefined && pass === "123456")) { 
+               if(pass === data.password || (!data.password && pass === "123456")) { 
                  loginBerhasil = true;
                  dataSiswa = data;
                  dataSiswa.idDoc = doc.id; 
