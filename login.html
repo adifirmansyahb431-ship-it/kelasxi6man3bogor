@@ -152,9 +152,10 @@
           }, 1000);
           
         } else {
-          pesan.className = "error";
-          pesan.innerText = "❌ NISN/NIS tidak ditemukan atau password salah!";
-        }
+  pesan.className = "error";
+  // KODE SEMENTARA UNTUK MELIHAT ERROR
+  pesan.innerText = "❌ Gagal! Input: " + userInput + " | Pass: " + passInput; 
+}
       } catch (error) {
         console.error(error);
         pesan.className = "error";
