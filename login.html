@@ -40,8 +40,8 @@
   <div class="box">
     <h2>💠 SIPADAK XI-6</h2>
     
-    <label>Username / NISN</label>
-    <input id="inUser" type="text" placeholder="Masukkan Username atau NISN">
+    <label>Username / NISN / NIS</label>
+    <input id="inUser" type="text" placeholder="Masukkan Username, NISN, atau NIS">
     
     <label>Password</label>
     <input id="inPass" type="password" placeholder="Masukkan Password">
@@ -57,7 +57,7 @@
     const AKUN_GURU = {
       "admin": { pass: "tatib2026", role: "admin", nama: "Administrator", redirect: "dashboard-induk.html" },
       "sekretaris": { pass: "sekretaris123", role: "sekretaris", nama: "Sekretaris", redirect: "dashboard-induk.html" },
-      "bendahara": { pass: "bendahara123", role: "bendahara", nama: "Bendahara", redirect: "kas-kelas.html" } // Bendahara arahkan ke kas
+      "bendahara": { pass: "bendahara123", role: "bendahara", nama: "Bendahara", redirect: "kas-kelas.html" }
     };
 
     async function login() {
@@ -113,10 +113,16 @@
 
         querySnapshot.forEach((doc) => {
           const data = doc.data();
-          // Cek apakah Username yang diinput cocok dengan NISN di database
-          if (data.nis === userInput) {
-            // Cek Password (Default: 123456 jika belum diset)
-            if (passInput === data.password || (!data.password && passInput === "123456")) {
+          
+          // PERBAIKAN: Cek NIS atau NISN sekaligus
+          if (data.nis === userInput || data.nisn === userInput) {
+            
+            // PERBAIKAN: Logika password lebih aman
+            const passDb = data.password ? String(data.password).trim() : "";
+            const isPasswordMatch = (passDb !== "" && passInput === passDb) || 
+                                    (passDb === "" && passInput === "123456");
+
+            if (isPasswordMatch) {
               berhasil = true;
               dataSiswa = data;
               dataSiswa.idDoc = doc.id;
@@ -147,7 +153,7 @@
           
         } else {
           pesan.className = "error";
-          pesan.innerText = "❌ NISN/Username tidak ditemukan atau password salah!";
+          pesan.innerText = "❌ NISN/NIS tidak ditemukan atau password salah!";
         }
       } catch (error) {
         console.error(error);
